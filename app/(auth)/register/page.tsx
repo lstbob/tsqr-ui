@@ -56,8 +56,9 @@ export default function RegisterPage() {
 
       <form onSubmit={handleSubmit} className="mt-6 space-y-4">
         <div>
-          <label className="mb-1 block text-sm font-medium text-ui-100">Full Name</label>
+          <label htmlFor="fullName" className="mb-1 block text-sm font-medium text-ui-100">Full Name</label>
           <input
+            id="fullName"
             type="text"
             value={fullName}
             onChange={(e) => setFullName(e.target.value)}
@@ -66,8 +67,9 @@ export default function RegisterPage() {
           />
         </div>
         <div>
-          <label className="mb-1 block text-sm font-medium text-ui-100">Email</label>
+          <label htmlFor="email" className="mb-1 block text-sm font-medium text-ui-100">Email</label>
           <input
+            id="email"
             type="email"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
@@ -77,8 +79,9 @@ export default function RegisterPage() {
           />
         </div>
         <div>
-          <label className="mb-1 block text-sm font-medium text-ui-100">Password</label>
+          <label htmlFor="password" className="mb-1 block text-sm font-medium text-ui-100">Password</label>
           <input
+            id="password"
             type="password"
             value={password}
             onChange={(e) => setPassword(e.target.value)}
@@ -90,7 +93,7 @@ export default function RegisterPage() {
           <p className="mt-1 text-xs text-ui-500">Minimum 6 characters</p>
         </div>
         {error && (
-          <p className="rounded-lg bg-red-50 dark:bg-red-900/30 px-4 py-2 text-sm text-red-700 dark:text-red-300">{error}</p>
+          <p role="alert" className="rounded-lg bg-red-50 dark:bg-red-900/30 px-4 py-2 text-sm text-red-700 dark:text-red-300">{error}</p>
         )}
         <button
           type="submit"

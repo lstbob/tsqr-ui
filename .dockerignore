@@ -7,3 +7,8 @@ npm-debug.log
 .env
 .env.local
 .env.*.local
+e2e
+.features-gen
+playwright-report
+test-results
+playwright.config.ts

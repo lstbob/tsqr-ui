@@ -34,3 +34,14 @@ You can check out [the Next.js GitHub repository](https://github.com/vercel/next
 The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
 
 Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+
+## End-to-end tests
+
+The e2e tests use Playwright and `playwright-bdd` (Gherkin). The features are in `e2e/features`. The steps are in `e2e/steps`.
+
+1. Start the stack with the `ui` service: `E2E_UI=1 tsqr-deploy/e2e/stack-up.sh`.
+2. Export the base URL that the script prints: `export TSQR_UI_URL=http://127.0.0.1:<port>`.
+3. Install the browser one time: `npx playwright install chromium`.
+4. Run the tests: `npm run test:e2e`.
+
+The run skips the scenarios tagged `@known-defect`.
