@@ -23,6 +23,7 @@ When(
 );
 
 Then("the registration page is still shown", async ({ page }) => {
+  await expect(page.locator("form").getByRole("alert")).toBeVisible();
   await expect(page).toHaveURL(/\/register$/);
   await expect(page.getByRole("heading", { name: "Create Account", level: 1 })).toBeVisible();
 });

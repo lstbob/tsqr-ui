@@ -41,6 +41,7 @@ Then("the header shows the name {string}", async ({ page }, name: string) => {
 });
 
 Then("the sign-in page is still shown", async ({ page }) => {
+  await expect(page.locator("form").getByRole("alert")).toBeVisible();
   await expect(page).toHaveURL(/\/login(\?|$)/);
   await expect(page.getByRole("heading", { name: "Sign In", level: 1 })).toBeVisible();
 });

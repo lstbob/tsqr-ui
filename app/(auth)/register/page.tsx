@@ -93,7 +93,7 @@ export default function RegisterPage() {
           <p className="mt-1 text-xs text-ui-500">Minimum 6 characters</p>
         </div>
         {error && (
-          <p className="rounded-lg bg-red-50 dark:bg-red-900/30 px-4 py-2 text-sm text-red-700 dark:text-red-300">{error}</p>
+          <p role="alert" className="rounded-lg bg-red-50 dark:bg-red-900/30 px-4 py-2 text-sm text-red-700 dark:text-red-300">{error}</p>
         )}
         <button
           type="submit"

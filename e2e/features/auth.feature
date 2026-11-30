@@ -19,6 +19,8 @@ Feature: Sign in and sign out
     Given the admin is signed in
     When the admin chooses "Sign Out" in the user menu
     Then the landing page is shown
+    When the visitor opens the page "/portal"
+    Then the sign-in page is shown
 
   @ui @REQ-4
   Scenario: A visitor who is not signed in cannot open the portal
