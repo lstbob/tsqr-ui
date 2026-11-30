@@ -1,4 +1,4 @@
-import { expect, type Page } from "@playwright/test";
+import { expect, type BrowserContext, type Page } from "@playwright/test";
 import { test as base, createBdd } from "playwright-bdd";
 
 export const ADMIN_EMAIL = process.env.TSQR_ADMIN_EMAIL ?? "admin@townssquare.local";
@@ -25,7 +25,16 @@ export async function signIn(page: Page, email: string, password: string) {
   await page.getByRole("button", { name: "Sign In" }).click();
 }
 
+// Autheo allows 5 logins per minute for each client IP.
+let adminCookies: Awaited<ReturnType<BrowserContext["cookies"]>> | null = null;
+
 export async function signInAsAdmin(page: Page) {
-  await signIn(page, ADMIN_EMAIL, ADMIN_PASSWORD);
+  if (adminCookies) {
+    await page.context().addCookies(adminCookies);
+    await page.goto("/portal");
+  } else {
+    await signIn(page, ADMIN_EMAIL, ADMIN_PASSWORD);
+  }
   await expect(page).toHaveURL(/\/portal$/);
+  adminCookies ??= await page.context().cookies();
 }
