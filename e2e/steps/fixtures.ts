@@ -8,11 +8,14 @@ export interface World {
   userName: string;
   email: string;
   toolModel: string;
+  dockerfile: string;
+  runtimeStage: string;
+  status: number | undefined;
 }
 
 export const test = base.extend<{ world: World }>({
   world: async ({}, provide) => {
-    await provide({ userName: "", email: "", toolModel: "" });
+    await provide({ userName: "", email: "", toolModel: "", dockerfile: "", runtimeStage: "", status: undefined });
   },
 });
 
