@@ -1,8 +1,8 @@
 import { NextRequest, NextResponse } from "next/server";
-import { getGatewayUrl } from "@lib/config";
+import { fetchGateway } from "@lib/gateway";
 
 export async function POST(request: NextRequest) {
-  const res = await fetch(`${getGatewayUrl()}/api/auth/reset-password`, {
+  const res = await fetchGateway("/api/auth/reset-password", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: await request.text(),

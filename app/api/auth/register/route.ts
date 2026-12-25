@@ -1,8 +1,8 @@
 import { NextRequest, NextResponse } from "next/server";
-import { getGatewayUrl } from "@lib/config";
+import { fetchGateway } from "@lib/gateway";
 
 export async function POST(request: NextRequest) {
-  const res = await fetch(`${getGatewayUrl()}/api/auth/register`, {
+  const res = await fetchGateway("/api/auth/register", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: await request.text(),

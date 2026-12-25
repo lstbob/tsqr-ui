@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { cookies } from "next/headers";
-import { getGatewayUrl, ACCESS_TOKEN_COOKIE } from "@lib/config";
+import { ACCESS_TOKEN_COOKIE } from "@lib/config";
+import { fetchGateway } from "@lib/gateway";
 
 interface EventDetail {
   id: number;
@@ -20,7 +21,7 @@ async function getEvent(id: string) {
   const cookieStore = await cookies();
   const token = cookieStore.get(ACCESS_TOKEN_COOKIE)?.value;
   try {
-    const res = await fetch(`${getGatewayUrl()}/api/soup-kitchen/events/${id}`, {
+    const res = await fetchGateway(`/api/soup-kitchen/events/${id}`, {
       cache: "no-store",
       headers: { Authorization: `Bearer ${token}` },
     });

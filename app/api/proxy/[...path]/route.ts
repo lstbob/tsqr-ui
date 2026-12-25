@@ -1,11 +1,11 @@
 import { NextRequest, NextResponse } from "next/server";
 import { cookies } from "next/headers";
 import {
-  getGatewayUrl,
   ACCESS_TOKEN_COOKIE,
   REFRESH_TOKEN_COOKIE,
   TOKEN_COOKIE_OPTIONS,
 } from "@lib/config";
+import { fetchGateway } from "@lib/gateway";
 
 // Authenticated BFF proxy: forwards all /api/proxy/<path> requests to the
 // gateway at <GATEWAY_URL>/api/<path> with the Bearer token from the cookie.
@@ -16,7 +16,7 @@ async function handler(
 ) {
   const { path } = await params;
   const targetPath = path.join("/");
-  const url = `${getGatewayUrl()}/api/${targetPath}`;
+  const gatewayPath = `/api/${targetPath}`;
 
   const cookieStore = await cookies();
   const accessToken = cookieStore.get(ACCESS_TOKEN_COOKIE)?.value;
@@ -34,7 +34,7 @@ async function handler(
       ? await request.arrayBuffer()
       : undefined;
 
-  let res = await fetch(url, {
+  let res = await fetchGateway(gatewayPath, {
     method: request.method,
     headers,
     body,
@@ -42,7 +42,7 @@ async function handler(
 
   if (res.status === 401 && cookieStore.get(REFRESH_TOKEN_COOKIE)?.value) {
     const refreshToken = cookieStore.get(REFRESH_TOKEN_COOKIE)!.value;
-    const refreshRes = await fetch(`${getGatewayUrl()}/api/auth/refresh`, {
+    const refreshRes = await fetchGateway("/api/auth/refresh", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ refreshToken }),
@@ -61,7 +61,7 @@ async function handler(
 
       // Retry the original request with the new token
       headers.set("Authorization", `Bearer ${data.accessToken}`);
-      res = await fetch(url, {
+      res = await fetchGateway(gatewayPath, {
         method: request.method,
         headers,
         body,

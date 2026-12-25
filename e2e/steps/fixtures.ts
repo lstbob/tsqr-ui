@@ -1,5 +1,6 @@
 import { expect, type BrowserContext, type Page } from "@playwright/test";
 import { test as base, createBdd } from "playwright-bdd";
+import { withStubStack, type StubStack } from "./stub-gateway";
 
 export const ADMIN_EMAIL = process.env.TSQR_ADMIN_EMAIL ?? "admin@townssquare.local";
 export const ADMIN_PASSWORD = process.env.TSQR_ADMIN_PASSWORD ?? "ChangeMe!123";
@@ -16,7 +17,8 @@ export interface World {
   status: number | undefined;
 }
 
-export const test = base.extend<{ world: World }>({
+export const test = base.extend<{ world: World }, { stubStack: StubStack }>({
+  stubStack: [async ({}, provide) => withStubStack(provide), { scope: "worker", timeout: 90_000 }],
   world: async ({}, provide) => {
     await provide({ userName: "", email: "", newEmail: "", toolModel: "", dockerfile: "", runtimeStage: "", status: undefined });
   },
