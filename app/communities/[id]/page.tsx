@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { cookies } from "next/headers";
-import { getGatewayUrl, ACCESS_TOKEN_COOKIE } from "@lib/config";
+import { ACCESS_TOKEN_COOKIE } from "@lib/config";
+import { fetchGateway } from "@lib/gateway";
 import ConfirmButton from "./ConfirmButton";
 
 interface Community {
@@ -21,7 +22,7 @@ async function getCommunity(id: string) {
   const cookieStore = await cookies();
   const token = cookieStore.get(ACCESS_TOKEN_COOKIE)?.value;
   try {
-    const res = await fetch(`${getGatewayUrl()}/api/communities/${id}`, {
+    const res = await fetchGateway(`/api/communities/${id}`, {
       cache: "no-store",
       headers: { Authorization: `Bearer ${token}` },
     });

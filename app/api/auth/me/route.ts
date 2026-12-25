@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { cookies } from "next/headers";
-import { getGatewayUrl, ACCESS_TOKEN_COOKIE, REFRESH_TOKEN_COOKIE } from "@lib/config";
+import { ACCESS_TOKEN_COOKIE, REFRESH_TOKEN_COOKIE } from "@lib/config";
+import { fetchGateway } from "@lib/gateway";
 
 export async function GET() {
   const cookieStore = await cookies();
@@ -10,7 +11,7 @@ export async function GET() {
     return NextResponse.json({ user: null }, { status: 401 });
   }
 
-  const res = await fetch(`${getGatewayUrl()}/api/auth/me`, {
+  const res = await fetchGateway("/api/auth/me", {
     headers: { Authorization: `Bearer ${accessToken}` },
   });
 
@@ -18,7 +19,7 @@ export async function GET() {
     // Try refresh
     const refreshToken = cookieStore.get(REFRESH_TOKEN_COOKIE)?.value;
     if (refreshToken) {
-      const refreshRes = await fetch(`${getGatewayUrl()}/api/auth/refresh`, {
+      const refreshRes = await fetchGateway("/api/auth/refresh", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ refreshToken }),
@@ -29,7 +30,7 @@ export async function GET() {
         cookieStore.set(ACCESS_TOKEN_COOKIE, data.accessToken, { httpOnly: true, path: "/" });
         cookieStore.set(REFRESH_TOKEN_COOKIE, data.refreshToken, { httpOnly: true, path: "/" });
 
-        const meRes = await fetch(`${getGatewayUrl()}/api/auth/me`, {
+        const meRes = await fetchGateway("/api/auth/me", {
           headers: { Authorization: `Bearer ${data.accessToken}` },
         });
         if (meRes.ok) {

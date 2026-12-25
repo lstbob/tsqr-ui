@@ -1,11 +1,11 @@
 import { NextResponse } from "next/server";
 import { cookies } from "next/headers";
 import {
-  getGatewayUrl,
   ACCESS_TOKEN_COOKIE,
   REFRESH_TOKEN_COOKIE,
   TOKEN_COOKIE_OPTIONS,
 } from "@lib/config";
+import { fetchGateway } from "@lib/gateway";
 
 export async function POST() {
   const cookieStore = await cookies();
@@ -15,7 +15,7 @@ export async function POST() {
     return NextResponse.json({ error: "No refresh token" }, { status: 401 });
   }
 
-  const res = await fetch(`${getGatewayUrl()}/api/auth/refresh`, {
+  const res = await fetchGateway("/api/auth/refresh", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ refreshToken }),
