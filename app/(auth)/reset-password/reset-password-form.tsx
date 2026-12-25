@@ -53,7 +53,7 @@ export default function ResetPasswordForm({ token }: { token: string }) {
 
   return (
     <div className="rounded-xl border border-ui-700 bg-ui-900 p-8 shadow-sm shadow-black/20">
-      <h1 className="text-2xl font-bold text-ui-50">Set a new password</h1>
+      <h1 className="text-2xl font-bold text-ui-50">Set your password</h1>
 
       <form onSubmit={handleSubmit} className="mt-6 space-y-4">
         <div>

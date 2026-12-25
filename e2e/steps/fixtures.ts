@@ -4,6 +4,8 @@ import { test as base, createBdd } from "playwright-bdd";
 export const ADMIN_EMAIL = process.env.TSQR_ADMIN_EMAIL ?? "admin@townssquare.local";
 export const ADMIN_PASSWORD = process.env.TSQR_ADMIN_PASSWORD ?? "ChangeMe!123";
 
+export const newAddress = () => `e2e-${Date.now()}-${Math.floor(Math.random() * 1e6)}@example.com`;
+
 export interface World {
   userName: string;
   email: string;

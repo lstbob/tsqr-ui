@@ -1,15 +1,27 @@
 Feature: Register an account
-  A visitor creates an account on the registration page.
+  A visitor creates an account with a name and an email, and sets the password with the link in the email.
 
   @ui @REQ-5
   Scenario: A visitor registers with a new email
     Given the visitor is on the registration page
-    When the visitor registers as "E2E Tester" with a new email and the password "Passw0rd!e2e"
+    When the visitor registers as "E2E Tester" with a new email
+    Then the page tells the visitor to check the email
+    When the visitor opens the registration link in the email
+    And the visitor sets the password "First-Passw0rd!"
+    Then the page says "Your new password is set."
+    When the visitor signs in with the password "First-Passw0rd!"
     Then the portal dashboard is shown
     And the header shows the name "E2E Tester"
 
   @ui @REQ-6
-  Scenario: A visitor cannot register with an email that has an account
+  Scenario: The page gives the same answer for an email that has an account
     Given the visitor is on the registration page
-    When the visitor registers as "Duplicate Admin" with the admin email and the password "Passw0rd!e2e"
-    Then the registration page is still shown
+    When the visitor registers as "Duplicate Admin" with the admin email
+    Then the page tells the visitor to check the email
+
+  @ui
+  Scenario: A visitor asks for the registration link again
+    Given the visitor is on the registration page
+    When the visitor registers as "E2E Tester" with a new email
+    And the visitor asks for the registration email again
+    Then the page says "We sent the email again."
