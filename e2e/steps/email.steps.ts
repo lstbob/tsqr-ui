@@ -1,15 +1,18 @@
 import { expect } from "@playwright/test";
-import { Given, When, Then, signIn } from "./fixtures";
-import { linkFromEmail } from "./mailbox";
-
-const newAddress = () => `e2e-${Date.now()}-${Math.floor(Math.random() * 1e6)}@example.com`;
+import { Given, When, Then, newAddress, signIn } from "./fixtures";
+import { linkFromEmail, REGISTRATION_SUBJECT, RESET_SUBJECT } from "./mailbox";
 
 Given("a registered visitor with the password {string}", async ({ page, world }, password: string) => {
   world.email = newAddress();
-  const res = await page.request.post("/api/auth/register", {
-    data: { email: world.email, password, fullName: "E2E Email" },
+  const registered = await page.request.post("/api/auth/register", {
+    data: { email: world.email, fullName: "E2E Email" },
   });
-  expect(res.ok()).toBe(true);
+  expect(registered.ok()).toBe(true);
+  const link = new URL(await linkFromEmail(world.email, "/reset-password", REGISTRATION_SUBJECT), "http://localhost");
+  const set = await page.request.post("/api/auth/reset-password", {
+    data: { token: link.searchParams.get("token"), newPassword: password },
+  });
+  expect(set.ok()).toBe(true);
 });
 
 When("the visitor chooses {string}", async ({ page }, name: string) => {
@@ -23,7 +26,7 @@ When("the visitor asks for a reset link", async ({ page, world }) => {
 });
 
 When("the visitor opens the reset link in the email", async ({ page, world }) => {
-  await page.goto(await linkFromEmail(world.email, "/reset-password"));
+  await page.goto(await linkFromEmail(world.email, "/reset-password", RESET_SUBJECT));
 });
 
 When("the visitor sets the password {string}", async ({ page }, password: string) => {
