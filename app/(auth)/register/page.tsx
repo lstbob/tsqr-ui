@@ -86,11 +86,11 @@ export default function RegisterPage() {
             value={password}
             onChange={(e) => setPassword(e.target.value)}
             required
-            minLength={6}
+            minLength={12}
             autoComplete="new-password"
             className="w-full rounded-lg border border-ui-600 bg-ui-950 px-4 py-2 text-sm text-ui-50 outline-none placeholder:text-ui-600 focus:border-ui-400 focus:ring-1 focus:ring-ui-400"
           />
-          <p className="mt-1 text-xs text-ui-500">Minimum 6 characters</p>
+          <p className="mt-1 text-xs text-ui-500">Minimum 12 characters</p>
         </div>
         {error && (
           <p role="alert" className="rounded-lg bg-red-50 dark:bg-red-900/30 px-4 py-2 text-sm text-red-700 dark:text-red-300">{error}</p>

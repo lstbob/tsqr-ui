@@ -7,6 +7,7 @@ export const ADMIN_PASSWORD = process.env.TSQR_ADMIN_PASSWORD ?? "ChangeMe!123";
 export interface World {
   userName: string;
   email: string;
+  newEmail: string;
   toolModel: string;
   dockerfile: string;
   runtimeStage: string;
@@ -15,7 +16,7 @@ export interface World {
 
 export const test = base.extend<{ world: World }>({
   world: async ({}, provide) => {
-    await provide({ userName: "", email: "", toolModel: "", dockerfile: "", runtimeStage: "", status: undefined });
+    await provide({ userName: "", email: "", newEmail: "", toolModel: "", dockerfile: "", runtimeStage: "", status: undefined });
   },
 });
 

@@ -41,6 +41,7 @@ The e2e tests use Playwright and `playwright-bdd` (Gherkin). The features are in
 
 1. Start the stack with the `ui` service: `E2E_UI=1 tsqr-deploy/e2e/stack-up.sh`.
 2. Export the base URL that the script prints: `export TSQR_UI_URL=http://127.0.0.1:<port>`.
+   Export the mail catcher URL too, because some tests read emails: `export TSQR_MAIL_URL=http://127.0.0.1:<port>`.
 3. Install the browser one time: `npx playwright install chromium`.
 4. Run the tests: `npm run test:e2e`.
 
