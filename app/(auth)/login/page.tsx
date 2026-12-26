@@ -1,12 +1,14 @@
 "use client";
 
 import { Suspense, useState } from "react";
+import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
+import { safeReturnPath } from "@lib/return-path";
 
 function LoginForm() {
   const router = useRouter();
   const searchParams = useSearchParams();
-  const from = searchParams.get("from") || "/portal";
+  const from = safeReturnPath(searchParams.get("from"));
 
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -45,6 +47,12 @@ function LoginForm() {
       <h1 className="text-2xl font-bold text-ui-50">Sign In</h1>
       <p className="mt-1 text-sm text-ui-200">Access your TownsSquare account</p>
 
+      {searchParams.get("reset") === "done" && (
+        <p role="status" className="mt-4 rounded-lg border border-ui-700 bg-ui-800 px-4 py-2 text-sm text-ui-100">
+          Your new password is set. Sign in with it.
+        </p>
+      )}
+
       <form onSubmit={handleSubmit} className="mt-6 space-y-4">
         <div>
           <label htmlFor="email" className="mb-1 block text-sm font-medium text-ui-100">Email</label>
@@ -59,7 +67,10 @@ function LoginForm() {
           />
         </div>
         <div>
-          <label htmlFor="password" className="mb-1 block text-sm font-medium text-ui-100">Password</label>
+          <div className="mb-1 flex items-center justify-between">
+            <label htmlFor="password" className="text-sm font-medium text-ui-100">Password</label>
+            <Link href="/forgot-password" className="text-xs text-ui-300 hover:underline">Forgot it?</Link>
+          </div>
           <input
             id="password"
             type="password"

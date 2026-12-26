@@ -1,21 +1,26 @@
 import { expect, type BrowserContext, type Page } from "@playwright/test";
 import { test as base, createBdd } from "playwright-bdd";
+import { withStubStack, type StubStack } from "./stub-gateway";
 
 export const ADMIN_EMAIL = process.env.TSQR_ADMIN_EMAIL ?? "admin@townssquare.local";
 export const ADMIN_PASSWORD = process.env.TSQR_ADMIN_PASSWORD ?? "ChangeMe!123";
 
+export const newAddress = () => `e2e-${Date.now()}-${Math.floor(Math.random() * 1e6)}@example.com`;
+
 export interface World {
   userName: string;
   email: string;
+  newEmail: string;
   toolModel: string;
   dockerfile: string;
   runtimeStage: string;
   status: number | undefined;
 }
 
-export const test = base.extend<{ world: World }>({
+export const test = base.extend<{ world: World }, { stubStack: StubStack }>({
+  stubStack: [async ({}, provide) => withStubStack(provide), { scope: "worker", timeout: 90_000 }],
   world: async ({}, provide) => {
-    await provide({ userName: "", email: "", toolModel: "", dockerfile: "", runtimeStage: "", status: undefined });
+    await provide({ userName: "", email: "", newEmail: "", toolModel: "", dockerfile: "", runtimeStage: "", status: undefined });
   },
 });
 

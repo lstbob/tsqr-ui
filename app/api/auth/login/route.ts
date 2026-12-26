@@ -1,15 +1,15 @@
 import { NextRequest, NextResponse } from "next/server";
 import { cookies } from "next/headers";
 import {
-  getGatewayUrl,
   ACCESS_TOKEN_COOKIE,
   REFRESH_TOKEN_COOKIE,
   TOKEN_COOKIE_OPTIONS,
 } from "@lib/config";
+import { fetchGateway } from "@lib/gateway";
 
 export async function POST(request: NextRequest) {
   const body = await request.json();
-  const res = await fetch(`${getGatewayUrl()}/api/auth/login`, {
+  const res = await fetchGateway("/api/auth/login", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(body),

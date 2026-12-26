@@ -1,5 +1,6 @@
 import { cookies } from "next/headers";
-import { getGatewayUrl, ACCESS_TOKEN_COOKIE } from "@lib/config";
+import { ACCESS_TOKEN_COOKIE } from "@lib/config";
+import { fetchGateway } from "@lib/gateway";
 
 export interface CurrentUser {
   fullName: string;
@@ -12,7 +13,7 @@ export async function getCurrentUser(): Promise<CurrentUser | null> {
   if (!token) return null;
 
   try {
-    const res = await fetch(`${getGatewayUrl()}/api/auth/me`, {
+    const res = await fetchGateway("/api/auth/me", {
       headers: { Authorization: `Bearer ${token}` },
     });
     if (!res.ok) return null;

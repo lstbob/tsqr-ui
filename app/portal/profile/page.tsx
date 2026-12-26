@@ -3,6 +3,7 @@
 import { useRouter } from "next/navigation";
 import Image from "next/image";
 import { useEffect, useState, useRef } from "react";
+import EmailForm from "./email-form";
 
 type Profile = {
   id: string;
@@ -185,6 +186,8 @@ export default function ProfilePage() {
           {saving ? "Saving..." : "Save Changes"}
         </button>
       </form>
+
+      <EmailForm />
     </div>
   );
 }

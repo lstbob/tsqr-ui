@@ -1,5 +1,6 @@
 import { cookies } from "next/headers";
-import { getGatewayUrl, ACCESS_TOKEN_COOKIE } from "@lib/config";
+import { ACCESS_TOKEN_COOKIE } from "@lib/config";
+import { fetchGateway } from "@lib/gateway";
 import ModuleCard from "../_components/ModuleCard";
 
 async function getDashboard() {
@@ -7,7 +8,7 @@ async function getDashboard() {
   const token = cookieStore.get(ACCESS_TOKEN_COOKIE)?.value;
 
   try {
-    const res = await fetch(`${getGatewayUrl()}/api/bff/dashboard`, {
+    const res = await fetchGateway("/api/bff/dashboard", {
       headers: { Authorization: `Bearer ${token}` },
       cache: "no-store",
     });

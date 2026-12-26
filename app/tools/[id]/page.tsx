@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { cookies } from "next/headers";
-import { getGatewayUrl, ACCESS_TOKEN_COOKIE } from "@lib/config";
+import { ACCESS_TOKEN_COOKIE } from "@lib/config";
+import { fetchGateway } from "@lib/gateway";
 
 interface ToolDetail {
   id: number;
@@ -27,7 +28,7 @@ async function getTool(id: string) {
   const cookieStore = await cookies();
   const token = cookieStore.get(ACCESS_TOKEN_COOKIE)?.value;
   try {
-    const res = await fetch(`${getGatewayUrl()}/api/tools/${id}`, {
+    const res = await fetchGateway(`/api/tools/${id}`, {
       cache: "no-store",
       headers: { Authorization: `Bearer ${token}` },
     });
