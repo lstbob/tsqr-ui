@@ -39,7 +39,8 @@ export default function ConfirmEmail({ email, token }: { email: string; token: s
           <p className="text-sm text-ui-200">This link is not complete. Open the full link from the email.</p>
         ) : done ? (
           <p role="status" className="text-sm text-ui-100">
-            Your email is now {email}. Use it the next time you sign in.
+            Your email is now {email}. Use it the next time you sign in. If the sign-in does not work
+            yet, wait a minute and try again.
           </p>
         ) : (
           <>
