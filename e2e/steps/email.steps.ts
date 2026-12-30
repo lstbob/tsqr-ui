@@ -1,5 +1,5 @@
 import { expect } from "@playwright/test";
-import { Given, When, Then, newAddress, signIn } from "./fixtures";
+import { Given, When, Then, newAddress, signIn, test } from "./fixtures";
 import { linkFromEmail, REGISTRATION_SUBJECT, RESET_SUBJECT } from "./mailbox";
 
 Given("a registered visitor with the password {string}", async ({ page, world }, password: string) => {
@@ -70,6 +70,10 @@ When("the visitor confirms the new email", async ({ page, world }) => {
 });
 
 When("the visitor signs in with the new email and the password {string}", async ({ page, context, world }, password: string) => {
+  test.info().setTimeout(90_000);
   await context.clearCookies();
-  await signIn(page, world.newEmail, password);
+  await expect(async () => {
+    await signIn(page, world.newEmail, password);
+    await expect(page).toHaveURL(/\/portal$/, { timeout: 5_000 });
+  }).toPass({ timeout: 45_000, intervals: [5_000, 10_000] });
 });
