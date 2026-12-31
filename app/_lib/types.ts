@@ -24,8 +24,6 @@ export interface Member {
   fullName: string;
   email: string;
   phoneNumber: string;
-  age: number;
-  address: string;
   statusName: string;
   membershipTypeName?: string | null;
   isVerified: boolean;

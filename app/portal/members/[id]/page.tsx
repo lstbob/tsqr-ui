@@ -55,8 +55,6 @@ export default function MemberDetailPage() {
           <div><dt className="text-ui-400">ID</dt><dd className="font-medium text-ui-100">{member.id}</dd></div>
           <div><dt className="text-ui-400">Email</dt><dd className="font-medium text-ui-100">{member.email}</dd></div>
           <div><dt className="text-ui-400">Phone</dt><dd className="font-medium text-ui-100">{member.phoneNumber}</dd></div>
-          <div><dt className="text-ui-400">Age</dt><dd className="font-medium text-ui-100">{member.age}</dd></div>
-          <div><dt className="text-ui-400">Address</dt><dd className="font-medium text-ui-100">{member.address}</dd></div>
           <div><dt className="text-ui-400">Status</dt><dd><span className={`rounded-full px-2 py-0.5 text-xs font-medium ${member.statusName === "Active" ? "bg-green-100 dark:bg-green-900/40 text-green-700 dark:text-green-300" : member.statusName === "Suspended" ? "bg-yellow-100 dark:bg-yellow-900/40 text-yellow-700 dark:text-yellow-300" : "bg-red-100 dark:bg-red-900/40 text-red-700 dark:text-red-300"}`}>{member.statusName}</span></dd></div>
           <div><dt className="text-ui-400">Membership</dt><dd className="font-medium text-ui-100">{member.membershipTypeName || "—"}</dd></div>
           <div><dt className="text-ui-400">Verified</dt><dd className="font-medium text-ui-100">{member.isVerified ? "Yes" : "No"}</dd></div>
