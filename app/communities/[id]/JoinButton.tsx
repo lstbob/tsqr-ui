@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { readMembershipError } from "@lib/api-error";
 import { waitForActiveCommunity } from "@lib/syncActiveCommunity";
@@ -10,6 +11,7 @@ export default function JoinButton({ id }: { id: number }) {
   const [busy, setBusy] = useState(false);
   const [progress, setProgress] = useState("");
   const [error, setError] = useState("");
+  const [timedOut, setTimedOut] = useState(false);
 
   async function join() {
     setBusy(true);
@@ -30,7 +32,7 @@ export default function JoinButton({ id }: { id: number }) {
       }
       if (result === "timeout") {
         setError("The change is not visible yet. Try again later.");
-        router.refresh();
+        setTimedOut(true);
         return;
       }
       router.refresh();
@@ -58,6 +60,14 @@ export default function JoinButton({ id }: { id: number }) {
       {error && (
         <p role="alert" className="mt-2 rounded-lg border border-red-800 bg-red-950/40 px-3 py-2 text-sm text-red-300">
           {error}
+          {timedOut && (
+            <>
+              {" "}
+              <Link href="/communities/memberships" className="underline">
+                My communities
+              </Link>
+            </>
+          )}
         </p>
       )}
     </div>
