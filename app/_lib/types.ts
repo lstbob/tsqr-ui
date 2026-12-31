@@ -161,3 +161,12 @@ export interface LearningStats {
   totalReviews: number;
   calibration: CalibrationRow[];
 }
+
+export interface Membership {
+  communityId: number;
+  communityName: string;
+  communitySlug?: string;
+  joinedAt: string;
+  activatedAt?: string | null;
+  isActive: boolean;
+}

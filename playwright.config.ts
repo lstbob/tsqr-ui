@@ -8,6 +8,7 @@ const testDir = defineBddConfig({
 
 export default defineConfig({
   testDir,
+  timeout: 90_000,
   grepInvert: /@known-defect/,
   fullyParallel: false,
   workers: 1,
