@@ -116,3 +116,63 @@ Feature: Community membership
       | action      | action call                 | status | code               | message                                                          |
       | Make active | switch the active community | 400    | CommunityNotActive | This community is not active, so it cannot be joined or chosen. |
       | Leave       | leave a community           | 404    | MembershipNotFound | You are not a member of this community.                         |
+
+  @ui @REQ-8 @REQ-9
+  Scenario: Leaving the active community waits until the token no longer carries it
+    Given a signed-in user who is a member of "Sofia Community Center" and "Plovdiv Makers" and has "Plovdiv Makers" as the active community
+    And the session token carries the new community after 2 refresh calls
+    When the user opens the page "/communities/memberships"
+    And the user selects "Leave" for "Plovdiv Makers"
+    And the user confirms the confirmation
+    Then a progress message is shown
+    And the list of memberships does not show "Plovdiv Makers"
+    And the session token carried no community after 3 refresh calls
+
+  @ui @REQ-8 @REQ-10
+  Scenario: The user is told when the token still carries the community that they left
+    Given a signed-in user who is a member of "Sofia Community Center" and "Plovdiv Makers" and has "Plovdiv Makers" as the active community
+    And the session token never carries the new community
+    And the browser clock is controlled
+    When the user opens the page "/communities/memberships"
+    And the user selects "Leave" for "Plovdiv Makers"
+    And the user confirms the confirmation
+    And 31 seconds pass
+    Then the user is told to try again later
+
+  @ui @REQ-9
+  Scenario Outline: A <status> from the refresh keeps the user signed in
+    Given a signed-in user who is a member of "Sofia Community Center" and "Plovdiv Makers" and has "Sofia Community Center" as the active community
+    And the first refresh call answers <status>
+    When the user opens the page "/communities/memberships"
+    And the user selects "Make active" for "Plovdiv Makers"
+    Then "Plovdiv Makers" is marked as the active community
+    And the user is still signed in
+
+    Examples:
+      | status |
+      | 429    |
+      | 503    |
+
+  @ui @REQ-10
+  Scenario: The message stays when the token does not change after a join
+    Given a signed-in user who is a member of no community
+    And an active community "Varna Garden Club" exists
+    And the session token never carries the new community
+    And the browser clock is controlled
+    When the user opens the detail page of "Varna Garden Club"
+    And the user selects "Join"
+    And 31 seconds pass
+    Then the user is told to try again later
+    And a link "My communities" is shown next to the message
+
+  @ui @REQ-13
+  Scenario Outline: The user sees the message for <code> when they join
+    Given a signed-in user who is a member of no community
+    And the API answers "join a community" with <status> "<code>"
+    When the user opens the detail page of "Varna Garden Club" and selects "Join"
+    Then the message "<message>" is shown
+
+    Examples:
+      | code               | status | message                                                        |
+      | AlreadyMember      | 409    | You are already a member of this community.                    |
+      | CommunityNotActive | 400    | This community is not active, so it cannot be joined or chosen. |

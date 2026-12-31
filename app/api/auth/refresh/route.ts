@@ -53,6 +53,12 @@ export async function POST(request: Request) {
       communityMatches: readCommunityId(data.accessToken) === Number(body.expectedCommunityId),
     });
   }
+  if (body && body.leftCommunityId !== undefined) {
+    return NextResponse.json({
+      ok: true,
+      communityMatches: readCommunityId(data.accessToken) !== Number(body.leftCommunityId),
+    });
+  }
 
   return NextResponse.json({ ok: true });
 }

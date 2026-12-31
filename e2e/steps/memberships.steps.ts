@@ -113,6 +113,10 @@ Given("the session token never carries the new community", async ({ stubStack })
   stubStack.state.neverSync = true;
 });
 
+Given("the first refresh call answers {int}", async ({ stubStack }, status: number) => {
+  stubStack.state.refreshFailures = [status];
+});
+
 Given("the browser clock is controlled", async ({ page }) => {
   await page.clock.install();
 });
@@ -273,6 +277,23 @@ Then("a confirmation for {string} is shown", async ({ page }, name: string) => {
 
 Then("the user is told to try again later", async ({ page }) => {
   await expect(page.getByText(/try again later/i).first()).toBeVisible(SLOW);
+});
+
+Then("the session token carried no community after {int} refresh calls", async ({ stubStack }, calls: number) => {
+  expect(stubStack.state.tokenCommunityId).toBeNull();
+  const leave = stubStack.received.findIndex((call) => actionOf(call) === "leave");
+  const refreshes = stubStack.received.slice(leave).filter((call) => call.path === REFRESH_PATH);
+  expect(refreshes).toHaveLength(calls);
+});
+
+Then("the user is still signed in", async ({ page }) => {
+  await expect(page).not.toHaveURL(/\/login/);
+  const names = (await page.context().cookies()).map((cookie) => cookie.name);
+  expect(names).toEqual(expect.arrayContaining(["tsqr_at", "tsqr_rt"]));
+});
+
+Then("a link {string} is shown next to the message", async ({ page }, text: string) => {
+  await expect(page.getByRole("alert").getByRole("link", { name: text, exact: true })).toBeVisible(SLOW);
 });
 
 Then("the message {string} is shown", async ({ page }, message: string) => {

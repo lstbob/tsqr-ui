@@ -4,7 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { readMembershipError } from "@lib/api-error";
-import { waitForActiveCommunity } from "@lib/syncActiveCommunity";
+import { waitForActiveCommunity, waitForLeftCommunity } from "@lib/syncActiveCommunity";
 import type { Membership } from "@lib/types";
 
 export default function MembershipRow({ membership, onChanged }: { membership: Membership; onChanged: () => void }) {
@@ -52,7 +52,17 @@ export default function MembershipRow({ membership, onChanged }: { membership: M
   async function leave() {
     setConfirming(false);
     if (!(await request("DELETE", "membership", "Failed to leave the community"))) return;
-    await fetch("/api/auth/refresh", { method: "POST" }).catch(() => null);
+    setProgress("Leaving the community…");
+    const result = await waitForLeftCommunity(membership.communityId);
+    setProgress("");
+    if (result === "expired") {
+      router.push("/login");
+      return;
+    }
+    if (result === "timeout") {
+      setError("You left the community, but the change is not visible yet. Try again later.");
+      return;
+    }
     setBusy(false);
     onChanged();
   }

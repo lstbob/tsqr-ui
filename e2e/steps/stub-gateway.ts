@@ -24,6 +24,8 @@ export interface StubState {
   activeId: number | null;
   tokenCommunityId: number | null;
   pendingId: number | null;
+  pendingLeave: boolean;
+  refreshFailures: number[];
   refreshesSincePending: number;
   refreshesBeforeSync: number;
   neverSync: boolean;
@@ -52,6 +54,8 @@ export const newStubState = (): StubState => ({
   activeId: null,
   tokenCommunityId: null,
   pendingId: null,
+  pendingLeave: false,
+  refreshFailures: [],
   refreshesSincePending: 0,
   refreshesBeforeSync: 0,
   neverSync: false,
@@ -85,11 +89,12 @@ function unsignedToken(state: StubState): string {
 }
 
 function nextToken(state: StubState): string {
-  if (state.pendingId !== null) {
+  if (state.pendingId !== null || state.pendingLeave) {
     state.refreshesSincePending++;
     if (!state.neverSync && state.refreshesSincePending > state.refreshesBeforeSync) {
       state.tokenCommunityId = state.pendingId;
       state.pendingId = null;
+      state.pendingLeave = false;
     }
   }
   return unsignedToken(state);
@@ -124,6 +129,10 @@ function applyAction(state: StubState, action: StubAction, call: StubCall): numb
   if (action === "leave") {
     state.memberships = state.memberships.filter((m) => m.communityId !== id);
     if (state.activeId === id) state.activeId = null;
+    if (state.tokenCommunityId === id) {
+      state.pendingLeave = true;
+      state.refreshesSincePending = 0;
+    }
     return 204;
   }
   if (action === "join" && !state.memberships.some((m) => m.communityId === id)) {
@@ -142,6 +151,8 @@ function handle(stack: StubStack, call: StubCall): { status: number; body?: unkn
 
   if (path === "/api/auth/me") return { status: 200, body: { fullName: "Stub User", role: state.role } };
   if (path === "/api/auth/refresh" && call.method === "POST") {
+    const failure = state.refreshFailures.shift();
+    if (failure) return { status: failure, body: {} };
     return { status: 200, body: { accessToken: nextToken(state), refreshToken: "stub-rt", expiresIn: 900 } };
   }
 
