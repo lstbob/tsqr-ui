@@ -2,7 +2,7 @@ import { expect } from "@playwright/test";
 import { Given, When, Then } from "./fixtures";
 
 Given("the web app runs with a stub gateway", async ({ stubStack }) => {
-  stubStack.received.length = 0;
+  stubStack.reset();
 });
 
 When(

@@ -16,12 +16,14 @@ export interface World {
   runtimeStage: string;
   status: number | undefined;
   registration: Record<string, unknown> | undefined;
+  refreshBody: string;
+  refreshCookies: string[];
 }
 
 export const test = base.extend<{ world: World }, { stubStack: StubStack }>({
   stubStack: [async ({}, provide) => withStubStack(provide), { scope: "worker", timeout: 90_000 }],
   world: async ({}, provide) => {
-    await provide({ userName: "", email: "", newEmail: "", toolModel: "", dockerfile: "", runtimeStage: "", status: undefined, registration: undefined });
+    await provide({ userName: "", email: "", newEmail: "", toolModel: "", dockerfile: "", runtimeStage: "", status: undefined, registration: undefined, refreshBody: "", refreshCookies: [] });
   },
 });
 

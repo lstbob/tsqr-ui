@@ -3,6 +3,7 @@ import { cookies } from "next/headers";
 import { ACCESS_TOKEN_COOKIE } from "@lib/config";
 import { fetchGateway } from "@lib/gateway";
 import ConfirmButton from "./ConfirmButton";
+import JoinButton from "./JoinButton";
 
 interface Community {
   id: number;
@@ -30,6 +31,26 @@ async function getCommunity(id: string) {
     return res.json();
   } catch {
     return null;
+  }
+}
+
+async function isMember(id: number): Promise<boolean> {
+  const cookieStore = await cookies();
+  const token = cookieStore.get(ACCESS_TOKEN_COOKIE)?.value;
+  try {
+    for (let page = 1; ; page++) {
+      const res = await fetchGateway(`/api/communities/memberships/me?page=${page}&pageSize=50`, {
+        cache: "no-store",
+        headers: { Authorization: `Bearer ${token}` },
+      });
+      if (!res.ok) return true;
+      const data = await res.json();
+      const items: { communityId: number }[] = data.items ?? [];
+      if (items.some((m) => m.communityId === id)) return true;
+      if (items.length === 0 || page * 50 >= (data.totalCount ?? 0)) return false;
+    }
+  } catch {
+    return true;
   }
 }
 
@@ -62,6 +83,8 @@ export default async function CommunityDetailPage({ params }: { params: Promise<
       </div>
     );
   }
+
+  const canJoin = community.statusName === "Active" && !(await isMember(community.id));
 
   return (
     <div>
@@ -113,6 +136,7 @@ export default async function CommunityDetailPage({ params }: { params: Promise<
           </div>
         </div>
 
+        {canJoin && <JoinButton id={community.id} />}
         {community.statusName === "PendingConfirmation" && <ConfirmButton id={community.id} />}
       </div>
     </div>
