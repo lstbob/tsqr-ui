@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useId, useState } from "react";
 import { useRouter } from "next/navigation";
 
 export default function RegisterMemberPage() {
@@ -17,8 +17,6 @@ export default function RegisterMemberPage() {
       firstName: fd.get("firstName"),
       middleName: fd.get("middleName") || "",
       lastName: fd.get("lastName"),
-      age: Number(fd.get("age")),
-      address: fd.get("address"),
       email: fd.get("email"),
       phoneNumber: fd.get("phoneNumber"),
       status: Number(fd.get("status")),
@@ -58,8 +56,6 @@ export default function RegisterMemberPage() {
           <Field label="Middle Name" name="middleName" />
           <Field label="Last Name" name="lastName" required />
         </div>
-        <Field label="Age" name="age" type="number" required />
-        <Field label="Address" name="address" required />
         <Field label="Email" name="email" type="email" required />
         <Field label="Phone Number" name="phoneNumber" required />
         <div className="grid grid-cols-2 gap-4">
@@ -92,10 +88,11 @@ export default function RegisterMemberPage() {
 }
 
 function Field({ label, name, type = "text", required }: { label: string; name: string; type?: string; required?: boolean }) {
+  const id = useId();
   return (
     <div>
-      <label className="mb-1 block text-sm font-medium text-ui-100">{label}{required && " *"}</label>
-      <input type={type} name={name} required={required} className="w-full rounded-lg border border-ui-600 px-4 py-2 text-sm outline-none focus:border-ui-400" />
+      <label htmlFor={id} className="mb-1 block text-sm font-medium text-ui-100">{label}{required && " *"}</label>
+      <input id={id} type={type} name={name} required={required} className="w-full rounded-lg border border-ui-600 px-4 py-2 text-sm outline-none focus:border-ui-400" />
     </div>
   );
 }
