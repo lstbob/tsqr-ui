@@ -6,8 +6,9 @@ import {
   TOKEN_COOKIE_OPTIONS,
 } from "@lib/config";
 import { fetchGateway } from "@lib/gateway";
+import { readCommunityId } from "@lib/token-claims";
 
-export async function POST() {
+export async function POST(request: Request) {
   const cookieStore = await cookies();
   const refreshToken = cookieStore.get(REFRESH_TOKEN_COOKIE)?.value;
 
@@ -28,6 +29,7 @@ export async function POST() {
   }
 
   const data = await res.json();
+  const body = await request.json().catch(() => null);
 
   cookieStore.set(ACCESS_TOKEN_COOKIE, data.accessToken, {
     ...TOKEN_COOKIE_OPTIONS,
@@ -37,6 +39,13 @@ export async function POST() {
     ...TOKEN_COOKIE_OPTIONS,
     maxAge: 7 * 24 * 60 * 60,
   });
+
+  if (body && body.expectedCommunityId !== undefined) {
+    return NextResponse.json({
+      ok: true,
+      communityMatches: readCommunityId(data.accessToken) === Number(body.expectedCommunityId),
+    });
+  }
 
   return NextResponse.json({ ok: true });
 }

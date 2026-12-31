@@ -11,6 +11,7 @@ export default function CommunitiesHome() {
       <h2 className="mb-4 text-lg font-semibold text-ui-100">Quick Access</h2>
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         <ModuleCard href="/communities/browse" title="Browse Communities" description="Search and explore communities by country and city." />
+        <ModuleCard href="/communities/memberships" title="My communities" description="Join, leave and choose your active community." />
         <ModuleCard href="/communities/quick-register" title="Quick Register" description="Register a new community for admin approval." />
       </div>
     </div>

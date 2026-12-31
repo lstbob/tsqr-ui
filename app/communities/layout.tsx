@@ -30,6 +30,17 @@ export default async function CommunitiesLayout({ children }: { children: React.
       </nav>
       }
     >
+      <nav className="mb-6 flex flex-wrap items-center gap-1 border-b border-ui-700 pb-3">
+        <Link href="/communities/browse" className="rounded-md px-3 py-1.5 text-sm text-ui-300 transition-colors hover:text-ui-50">
+          Browse
+        </Link>
+        <Link href="/communities/memberships" className="rounded-md px-3 py-1.5 text-sm text-ui-300 transition-colors hover:text-ui-50">
+          My communities
+        </Link>
+        <Link href="/communities/quick-register" className="rounded-md px-3 py-1.5 text-sm text-ui-300 transition-colors hover:text-ui-50">
+          Quick Register
+        </Link>
+      </nav>
       {children}
     </AppShell>
   );
