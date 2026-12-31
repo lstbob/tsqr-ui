@@ -16,6 +16,9 @@ export default function MyCommunitiesPage() {
     `/api/proxy/communities/memberships/me?page=${page}&pageSize=${PAGE_SIZE}&v=${version}`,
   );
 
+  const emptyLaterPage = !!data && page > 1 && (data.items?.length ?? 0) === 0;
+  if (emptyLaterPage) setPage(1);
+
   return (
     <div>
       <div className="mb-6">
@@ -23,7 +26,7 @@ export default function MyCommunitiesPage() {
         <p className="mt-1 text-ui-200">Communities you belong to. Your active community is used for your requests.</p>
       </div>
 
-      {loading ? (
+      {loading || emptyLaterPage ? (
         <p className="py-12 text-center text-ui-400">Loading...</p>
       ) : data && data.items && data.items.length > 0 ? (
         <>

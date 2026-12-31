@@ -30,7 +30,7 @@ export default function JoinButton({ id }: { id: number }) {
       }
       if (result === "timeout") {
         setError("The change is not visible yet. Try again later.");
-        setBusy(false);
+        router.refresh();
         return;
       }
       router.refresh();

@@ -22,6 +22,13 @@ export async function POST(request: Request) {
     body: JSON.stringify({ refreshToken }),
   });
 
+  if (res.status === 429 || res.status >= 500) {
+    return NextResponse.json(
+      { error: res.status === 429 ? "Too many requests" : "Service unavailable" },
+      { status: res.status === 429 ? 429 : 503 },
+    );
+  }
+
   if (!res.ok) {
     cookieStore.delete(ACCESS_TOKEN_COOKIE);
     cookieStore.delete(REFRESH_TOKEN_COOKIE);
