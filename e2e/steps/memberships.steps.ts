@@ -211,8 +211,16 @@ Then("the list of memberships does not show {string}", async ({ page }, name: st
   await expect(rowFor(page, name, "Leave")).toHaveCount(0, SLOW);
 });
 
-Then("{string} is marked as the active community", async ({ page }, name: string) => {
+Then("{string} is marked as the active community", async ({ page, stubStack }, name: string) => {
   await expect(rowFor(page, name, "Leave").getByText("Active", { exact: true })).toBeVisible(SLOW);
+  const changeIndex = stubStack.received.findIndex((call) => {
+    const action = actionOf(call);
+    return action === "join" || action === "switch";
+  });
+  if (changeIndex >= 0) {
+    const refreshCalls = stubStack.received.slice(changeIndex).filter((call) => call.path === REFRESH_PATH);
+    expect(refreshCalls.length).toBeGreaterThanOrEqual(stubStack.state.refreshesBeforeSync + 1);
+  }
 });
 
 Then("{string} is not marked as the active community", async ({ page }, name: string) => {
